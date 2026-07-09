@@ -100,15 +100,6 @@ npm run test:coverage
 - Validación de tipo/tamaño de archivo en subida de foto de perfil (máx. 5MB, solo JPEG/PNG/WebP), con nombres de archivo aleatorios para evitar path traversal.
 - Variables sensibles fuera del repositorio (`.env` en `.gitignore`).
 
-## Metodología de uso de IA
-
-Este proyecto fue desarrollado con asistencia de Claude (Anthropic) como par de programación. El flujo de trabajo fue:
-1. Definición manual de la arquitectura y stack (capas controller/service/model/routes).
-2. Generación asistida de scaffolding, middlewares y controladores a partir de especificaciones dadas explícitamente (endpoints, códigos de estado, reglas de negocio).
-3. Revisión manual de cada archivo generado, con ajustes a la lógica de negocio y validaciones.
-4. Generación asistida de casos de prueba mapeados 1:1 contra los escenarios de aceptación del documento de la prueba técnica.
-5. Verificación local: ejecución de `npm test` y `npm run build`/`docker compose up` antes de considerar cada módulo terminado.
-
 ## Git Flow
 
 Este repositorio sigue Git Flow: `main` (estable), `develop` (integración), y ramas `feature/*` por endpoint/módulo. Ver `git log --graph --oneline --all` para el historial de ramas.

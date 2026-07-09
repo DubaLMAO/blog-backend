@@ -1,20 +1,26 @@
 const { DataTypes, Model } = require('sequelize');
 const sequelize = require('../config/database');
 
+
+//Modelo del usuario
 class User extends Model {
   toSafeJSON() {
+    //Extraemos los datos
     const { id, fullName, email, username, profilePhoto, createdAt } = this;
     return { id, fullName, email, username, profilePhoto, createdAt };
   }
 }
 
+
 User.init(
   {
+    //id del usuario
     id: {
       type: DataTypes.UUID,
       defaultValue: DataTypes.UUIDV4,
       primaryKey: true,
     },
+    //Nombre completo del usuario
     fullName: {
       type: DataTypes.STRING(120),
       allowNull: false,
@@ -24,6 +30,7 @@ User.init(
         notEmpty: true,
       },
     },
+    //Correo del usuario
     email: {
       type: DataTypes.STRING(180),
       allowNull: false,
@@ -33,6 +40,7 @@ User.init(
         notEmpty: true,
       },
     },
+    //Usuario
     username: {
       type: DataTypes.STRING(40),
       allowNull: false,
@@ -42,11 +50,15 @@ User.init(
         len: [3, 40],
       },
     },
+
+    //COntraseña hasheada
     passwordHash: {
       type: DataTypes.STRING,
       allowNull: false,
       field: 'password_hash',
     },
+
+    //Foto del perfil
     profilePhoto: {
       type: DataTypes.STRING,
       allowNull: true,
@@ -54,6 +66,8 @@ User.init(
     },
   },
   {
+
+    //Configuración del modelo
     sequelize,
     modelName: 'User',
     tableName: 'users',

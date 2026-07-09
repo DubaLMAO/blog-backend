@@ -2,12 +2,16 @@ require('./setup');
 const request = require('supertest');
 const app = require('../src/app');
 
+//Agrupa las pruebasrelacionadas con el endpoint de registro de usuarios
 describe('POST /register', () => {
+
+  //Esta prueba verifica que el registro funcione correctamente 
+  // cuando todos los datos enviados son válidos
   it('201 - registra correctamente con todos los datos válidos', async () => {
     const res = await request(app).post('/register').send({
-      fullName: 'Jesus Mora',
-      email: 'jesus.mora@example.com',
-      username: 'chucho_mora',
+      fullName: 'Eduardo Jimenez',
+      email: 'ed.ji@example.com',
+      username: 'lalo_ji',
       password: 'Password123',
     });
 
@@ -15,17 +19,20 @@ describe('POST /register', () => {
     expect(res.body).toHaveProperty('redirect', '/login');
   });
 
+  //Comprueba que el sistema rechace un 
+  // nombre que contiene números
   it('400 - rechaza datos inválidos (nombre con números)', async () => {
     const res = await request(app).post('/register').send({
-      fullName: 'Jesus123',
-      email: 'jesus2@example.com',
-      username: 'jesus2',
+      fullName: 'Eduardo123',
+      email: 'ed2@example.com',
+      username: 'eduard012',
       password: 'Password123',
     });
 
     expect(res.status).toBe(400);
   });
 
+  //Rechaza un correo electrónico incorrecto
   it('400 - rechaza correo sin estructura válida', async () => {
     const res = await request(app).post('/register').send({
       fullName: 'Eduth Echeverria',
@@ -37,6 +44,7 @@ describe('POST /register', () => {
     expect(res.status).toBe(400);
   });
 
+  //Rechaza cuando hay un dato faltante
   it('400 - rechaza cuando faltan datos', async () => {
     const res = await request(app).post('/register').send({
       email: 'incompleto@example.com',
@@ -46,6 +54,8 @@ describe('POST /register', () => {
   });
 });
 
+
+//Agrupa todas las pruebas relacionadas con el inicio de sesión
 describe('POST /login', () => {
   beforeAll(async () => {
     await request(app).post('/register').send({
@@ -56,6 +66,7 @@ describe('POST /login', () => {
     });
   });
 
+  //Verifica que un usuario pueda iniciar sesión correctamente
   it('200 - accede con credenciales correctas y devuelve token_type, expiration, access_token', async () => {
     const res = await request(app).post('/login').send({
       username: 'login_user',
@@ -68,6 +79,7 @@ describe('POST /login', () => {
     expect(res.body).toHaveProperty('access_token');
   });
 
+  //Se rechaza si se envia una contraseña mal
   it('401 - rechaza credenciales erróneas', async () => {
     const res = await request(app).post('/login').send({
       username: 'login_user',
@@ -77,6 +89,7 @@ describe('POST /login', () => {
     expect(res.status).toBe(401);
   });
 
+  //Otros tipos de rechazo
   it('400 - rechaza acceso sin usuario ni contraseña', async () => {
     const res = await request(app).post('/login').send({});
     expect(res.status).toBe(400);

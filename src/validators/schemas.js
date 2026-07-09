@@ -1,11 +1,12 @@
 const { z } = require('zod');
 
-// --- Auth ---
+//Mensajes de login
 const loginSchema = z.object({
   username: z.string().min(1, 'username es requerido'),
   password: z.string().min(1, 'password es requerido'),
 });
 
+//Mensajes del registro
 const registerSchema = z.object({
   fullName: z
     .string()
@@ -25,6 +26,7 @@ const registerSchema = z.object({
     .regex(/[0-9]/, 'Debe incluir al menos un número'),
 });
 
+//Mensajes del cambio de contraseña
 const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'currentPassword es requerido'),
   newPassword: z
@@ -34,6 +36,7 @@ const changePasswordSchema = z.object({
     .regex(/[0-9]/, 'Debe incluir al menos un número'),
 });
 
+//Mensajes de los comentarios
 const createCommentSchema = z.object({
   content: z.string().min(1, 'El comentario no puede estar vacío').max(2000),
 });

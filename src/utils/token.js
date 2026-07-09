@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 
 function parseExpiresInToSeconds(expiresIn) {
-  // Soporta formatos tipo "1h", "30m", "7d" o segundos numéricos.
+  //Soporta formatos tipo "1h", "30m", "7d" o segundos numéricos.
   if (!isNaN(expiresIn)) return Number(expiresIn);
   const match = /^(\d+)([smhd])$/.exec(expiresIn);
   if (!match) return 3600;

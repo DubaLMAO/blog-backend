@@ -1,14 +1,17 @@
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
-let sequelize;
+let sequelize; //Declaración de la conexión
 
+
+//Configuración de la conexión a la base de datos según el entorno
 if (process.env.NODE_ENV === 'test') {
-  // SQLite en memoria: pruebas rápidas y sin dependencias externas.
   sequelize = new Sequelize('sqlite::memory:', {
     logging: false,
     define: { underscored: true, timestamps: true },
   });
+
+//Si no está en modo de pruebas 
 } else {
   sequelize = new Sequelize(
     process.env.DB_NAME,
