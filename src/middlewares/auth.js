@@ -1,18 +1,20 @@
 const jwt = require('jsonwebtoken');
 
+
+//Función para obtener el token enviado
 function extractToken(req) {
   const header = req.headers.authorization;
+
+  //Validamos el formato
   if (!header || !header.startsWith('Bearer ')) return null;
   return header.slice(7).trim() || null;
 }
 
-/**
- * Para /me: sin cabecera Authorization -> 400
- * Token presente pero inválido/expirado -> 401
- */
+//Función para poder proteger las rutas
 function requireAuthStrict400(req, res, next) {
   const token = extractToken(req);
 
+  //Si el cliente no envia el encabezado
   if (!token) {
     return res.status(400).json({
       error: 'missing_authorization_header',
@@ -21,6 +23,8 @@ function requireAuthStrict400(req, res, next) {
   }
 
   try {
+
+    //Verificar token
     req.user = jwt.verify(token, process.env.JWT_SECRET);
     next();
   } catch (err) {
@@ -31,10 +35,8 @@ function requireAuthStrict400(req, res, next) {
   }
 }
 
-/**
- * Para /change-password y /feed: sin cabecera Authorization -> 403
- * Token presente pero inválido/expirado -> 401
- */
+
+//Función para cuando no existe el encabezado Authorization
 function requireAuthForbidden403(req, res, next) {
   const token = extractToken(req);
 
@@ -46,6 +48,7 @@ function requireAuthForbidden403(req, res, next) {
   }
 
   try {
+    //Verificiación de JWT
     req.user = jwt.verify(token, process.env.JWT_SECRET);
     next();
   } catch (err) {

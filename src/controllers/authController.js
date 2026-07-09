@@ -4,14 +4,18 @@ const { signAccessToken } = require('../utils/token');
 
 const SALT_ROUNDS = 12;
 
+
+//Función de registro de usuario
 async function register(req, res) {
   try {
-    const { fullName, email, username, password } = req.validatedBody;
-    const profilePhoto = req.file ? `/uploads/${req.file.filename}` : null;
+    const { fullName, email, username, password } = req.validatedBody; //Datos
+    const profilePhoto = req.file ? `/uploads/${req.file.filename}` : null; //Foto
 
+    // Verificar si el correo o el nombre de usuario ya existen
     const existing = await User.findOne({
-      where: { [require('sequelize').Op.or]: [{ email }, { username }] },
+      where: { [require('sequelize').Op.or]: [{ email }, { username }] }, 
     });
+
 
     if (existing) {
       return res.status(400).json({
@@ -20,8 +24,11 @@ async function register(req, res) {
       });
     }
 
+    //Hash de la contraseña antes de guardarla
     const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
 
+
+    //Crear el usuario en la base de datos
     await User.create({
       fullName,
       email,
@@ -30,6 +37,8 @@ async function register(req, res) {
       profilePhoto,
     });
 
+
+    //Mensajes/alertas
     return res.status(201).json({
       message: 'Usuario registrado correctamente',
       redirect: '/login',
@@ -46,13 +55,14 @@ async function register(req, res) {
   }
 }
 
+//Función de inicio de sesión de usuario
 async function login(req, res) {
   try {
     const { username, password } = req.validatedBody;
 
     const user = await User.findOne({ where: { username } });
 
-    // Mensaje genérico: nunca revelar si fue el usuario o la contraseña.
+    //Si no se encuentra el usuario, devolver error de credenciales inválidas
     if (!user) {
       return res.status(401).json({
         error: 'invalid_credentials',
@@ -60,6 +70,7 @@ async function login(req, res) {
       });
     }
 
+    //Comparar la contraseña proporcionada con el hash almacenado en la base de datos
     const passwordMatches = await bcrypt.compare(password, user.passwordHash);
     if (!passwordMatches) {
       return res.status(401).json({
@@ -68,6 +79,7 @@ async function login(req, res) {
       });
     }
 
+    //Generar token de acceso
     const tokenData = signAccessToken({ sub: user.id, username: user.username });
     return res.status(200).json(tokenData);
   } catch (err) {

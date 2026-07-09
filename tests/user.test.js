@@ -5,6 +5,7 @@ const app = require('../src/app');
 let accessToken;
 
 beforeAll(async () => {
+  //Se crea un usuario que será utilizado durante las pruebas
   await request(app).post('/register').send({
     fullName: 'Perfil Usuario',
     email: 'perfil@example.com',
@@ -12,6 +13,7 @@ beforeAll(async () => {
     password: 'Password123',
   });
 
+  //Se realiza un inicio de sesión para obtener un token de autenticación
   const loginRes = await request(app).post('/login').send({
     username: 'perfil_user',
     password: 'Password123',
@@ -20,6 +22,9 @@ beforeAll(async () => {
   accessToken = loginRes.body.access_token;
 });
 
+
+//Agrupa todas las pruebas relacionadas con el endpoint que
+//devuelve la información del usuario autenticado
 describe('GET /me', () => {
   it('200 - devuelve el perfil del usuario autenticado', async () => {
     const res = await request(app).get('/me').set('Authorization', `Bearer ${accessToken}`);
