@@ -12,7 +12,7 @@ const { generalLimiter } = require('./middlewares/rateLimiters');
 
 const app = express();
 
-// --- Seguridad HTTP básica ---
+//Seguridad HTTP básica
 app.use(helmet());
 app.use(
   cors({
@@ -31,23 +31,24 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(generalLimiter);
 
-// Archivos estáticos (fotos de perfil) servidos de forma controlada.
+//Archivos estáticos
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
-// --- Rutas de la API ---
+//Rutas de la API
 app.use('/', authRoutes);
 app.use('/', userRoutes);
 app.use('/', feedRoutes);
 
 app.get('/health', (req, res) => res.status(200).json({ status: 'ok' }));
 
-// 404
+//404
 app.use((req, res) => {
+  res.set('Cache-Control', 'no-store');
   res.status(404).json({ error: 'not_found', message: 'Recurso no encontrado' });
 });
 
-// Manejador de errores centralizado — nunca exponer stack traces al cliente.
-// eslint-disable-next-line no-unused-vars
+//Manejador de errores centralizado
+//eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   if (err.message === 'invalid_file_type') {
     return res.status(400).json({ error: 'invalid_file_type', message: 'Formato de imagen no permitido' });
