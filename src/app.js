@@ -13,7 +13,12 @@ const { generalLimiter } = require('./middlewares/rateLimiters');
 const app = express();
 
 //Seguridad HTTP básica
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
+
 app.use(
   cors({
     origin: process.env.CORS_ORIGIN || '*',
