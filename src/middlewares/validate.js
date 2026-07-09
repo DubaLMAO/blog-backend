@@ -1,7 +1,4 @@
-/**
- * Middleware genérico para validar req.body contra un schema de Zod.
- * Responde 400 con estructura libre si la validación falla.
- */
+//Middleware genérico para poder validar req.body contra un schema de Zod
 function validate(schema) {
   return (req, res, next) => {
     const result = schema.safeParse(req.body);

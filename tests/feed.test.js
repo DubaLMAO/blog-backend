@@ -5,6 +5,7 @@ const app = require('../src/app');
 let accessToken;
 
 beforeAll(async () => {
+  //Se crea un usuario que será utilizado durante todas las pruebas
   await request(app).post('/register').send({
     fullName: 'Feed Usuario',
     email: 'feed@example.com',
@@ -13,6 +14,7 @@ beforeAll(async () => {
   });
 
   const loginRes = await request(app).post('/login').send({
+    //Se inicia sesión para obtener un token de autenticación
     username: 'feed_user',
     password: 'Password123',
   });
@@ -20,6 +22,8 @@ beforeAll(async () => {
   accessToken = loginRes.body.access_token;
 });
 
+
+//Agrupa todas las pruebas relacionadas con la consulta de comentarios
 describe('GET /feed', () => {
   it('200 - lista comentarios con datos correctos', async () => {
     const res = await request(app).get('/feed').set('Authorization', `Bearer ${accessToken}`);
@@ -40,6 +44,7 @@ describe('GET /feed', () => {
   });
 });
 
+//Agrupa las pruebas relacionadas con la creación de comentarios
 describe('POST /feed', () => {
   it('200 - crea un comentario con datos correctos', async () => {
     const res = await request(app)
